@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f8fbff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Ráaddás – Unikornis Futam</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <canvas
+        id="game-canvas"
+        aria-label="Ráaddás – unikornisos futós játék"
+      ></canvas>
+
+      <header class="hud" aria-label="Állapot és vezérlők">
+        <div class="score-group" role="status" aria-live="polite">
+          <span class="score-pill">
+            <span class="score-label">MAX</span>
+            <span id="best-score" class="score-value">00000</span>
+          </span>
+          <span class="score-pill score-pill--current">
+            <span id="score" class="score-value">00000</span>
+            <span class="score-unit">m</span>
+          </span>
+          <span
+            class="score-pill score-pill--trees"
+            aria-label="Összegyűjtött pontok"
+          >
+            <svg
+              class="tree-icon"
+              viewBox="0 0 11 13"
+              width="14"
+              height="16"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              <rect x="5" y="0" width="1" height="1" fill="#fde047" />
+              <rect x="4" y="1" width="1" height="1" fill="#fffbeb" />
+              <rect x="5" y="1" width="1" height="1" fill="#fde047" />
+              <rect x="6" y="1" width="1" height="1" fill="#fffbeb" />
+              <rect x="5" y="2" width="1" height="1" fill="#4ade80" />
+              <rect x="4" y="3" width="3" height="1" fill="#229954" />
+              <rect x="3" y="4" width="5" height="1" fill="#229954" />
+              <rect x="5" y="4" width="1" height="1" fill="#f43f5e" />
+              <rect x="4" y="5" width="3" height="1" fill="#4ade80" />
+              <rect x="3" y="6" width="5" height="1" fill="#229954" />
+              <rect x="6" y="6" width="1" height="1" fill="#60a5fa" />
+              <rect x="2" y="7" width="7" height="1" fill="#229954" />
+              <rect x="5" y="7" width="1" height="1" fill="#facc15" />
+              <rect x="1" y="8" width="9" height="1" fill="#166534" />
+              <rect x="3" y="9" width="5" height="1" fill="#229954" />
+              <rect x="5" y="9" width="1" height="1" fill="#f472b6" />
+              <rect x="2" y="10" width="7" height="1" fill="#229954" />
+              <rect x="4" y="10" width="1" height="1" fill="#f43f5e" />
+              <rect x="7" y="10" width="1" height="1" fill="#60a5fa" />
+              <rect x="1" y="11" width="9" height="1" fill="#166534" />
+              <rect x="4" y="12" width="3" height="1" fill="#8b5a2b" />
+            </svg>
+            <span id="tree-count" class="score-value">0</span>
+          </span>
+        </div>
+
+        <div class="hud-actions">
+          <button
+            id="music-hud-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="Zene némítása"
+            aria-pressed="false"
+            title="Zene ki/be"
+          >
+            <svg
+              class="icon icon-music-on"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <svg
+              class="icon icon-music-off"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+              <line x1="3" y1="3" x2="21" y2="21" />
+            </svg>
+          </button>
+
+          <button
+            id="mute-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="Effektek némítása"
+            aria-pressed="false"
+            title="Effektek ki/be (M)"
+          >
+            <svg
+              class="icon icon-sound-on"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M18.8 5.2a9 9 0 0 1 0 13.6" />
+            </svg>
+            <svg
+              class="icon icon-sound-off"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+
+          <button
+            id="fullscreen-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="Teljes képernyő"
+            hidden
+            title="Teljes képernyő"
+          >
+            <svg
+              class="icon icon-fs-enter"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+              <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+              <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+              <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+            </svg>
+            <svg
+              class="icon icon-fs-exit"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+              <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+              <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+              <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section
+        id="overlay"
+        class="overlay"
+        data-mode="ready"
+        aria-live="polite"
+      >
+        <div class="overlay-panel overlay-panel--ready">
+          <h1 class="overlay-title">Ráaddás Futam</h1>
+          <p class="overlay-hint">
+            Koppints vagy nyomd meg a <kbd>Space</kbd>-t, és indul
+            <span id="ready-unicorn-name">Ráaddás</span> — a levegőben is
+            ugorhatsz még egyet!
+          </p>
+          <div
+            id="unicorn-picker"
+            class="unicorn-picker"
+            role="radiogroup"
+            aria-label="Unikornis választás"
+          ></div>
+          <div class="overlay-actions">
+            <button id="start-btn" class="primary-btn" type="button">
+              Gyerünk, Ráaddás!
+            </button>
+            <button
+              id="music-menu-btn"
+              class="secondary-btn music-toggle-btn"
+              type="button"
+              aria-pressed="false"
+              aria-label="Zene némítása"
+            >
+              <span class="music-toggle-icon" aria-hidden="true">♪</span>
+              <span id="music-menu-label">Zene: BE</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="overlay-panel overlay-panel--gameover" hidden>
+          <h2 id="gameover-title" class="overlay-title">Hoppá, Ráaddás!</h2>
+          <p class="overlay-scores">
+            <span>Táv: <strong id="final-score">0 m</strong></span>
+            <span aria-hidden="true">·</span>
+            <span>Rekord: <strong id="final-best">0 m</strong></span>
+            <span aria-hidden="true">·</span>
+            <span>Pont: <strong id="final-trees">0</strong></span>
+          </p>
+          <div class="overlay-actions">
+            <button id="restart-btn" class="primary-btn" type="button">
+              Még egy kör!
+            </button>
+            <button id="change-unicorn-btn" class="secondary-btn" type="button">
+              Unikornis csere
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div
+        id="unlock-toast"
+        class="unlock-toast"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <span id="toast-unicorn-name">Ráaddás</span> Dash ON!
+        <kbd>Shift</kbd> / <kbd>D</kbd> / <kbd>→</kbd> vagy
+        <strong>DASH</strong> — 300 m után jönnek a blokkok!
+      </div>
+
+      <button
+        id="dash-btn"
+        class="dash-btn"
+        type="button"
+        aria-label="Dash – Ráaddás szétzúzza a terrakotta akadályokat"
+        hidden
+      >
+        DASH
+      </button>
+
+      <div id="loading-badge" class="loading-badge">Töltés…</div>
+
+      <aside
+        id="rotate-hint"
+        class="rotate-hint"
+        role="region"
+        aria-label="Forgatási tipp"
+      >
+        <p class="rotate-text">
+          Fektetve sokkal jobb – fordítsd el a telód!
+        </p>
+        <button id="dismiss-rotate-btn" class="secondary-btn" type="button">
+          Maradok állítva
+        </button>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
